@@ -43,6 +43,14 @@ echo "🔍 检测浏览器Cookie..."
 COOKIE_ARGS=()
 DETECTED_COOKIE_PATH=""
 
+# 检查本地 Netscape Cookie 文件 (bilibili-cookies.txt)
+LOCAL_COOKIE="$(cd "$(dirname "$0")" && pwd)/../bilibili-cookies.txt"
+if [ -f "$LOCAL_COOKIE" ]; then
+    echo "   ✅ 使用本地Cookie文件: bilibili-cookies.txt"
+    COOKIE_ARGS=(--cookies "$LOCAL_COOKIE")
+    DETECTED_COOKIE_PATH="$LOCAL_COOKIE"
+fi
+
 detect_cookie() {
     local browser="$1"
     local path="$2"
@@ -62,16 +70,16 @@ detect_cookie() {
 
 case "$BROWSER_TYPE" in
     chromium)
-        detect_cookie "chromium" "$HOME/snap/chromium/common/chromium" "WSL Chromium" || true
+        [ ${#COOKIE_ARGS[@]} -eq 0 ] && detect_cookie "chromium" "$HOME/snap/chromium/common/chromium" "WSL Chromium" || true
         ;;
     edge)
         WIN_USER=$(ls /mnt/c/Users/ 2>/dev/null | grep -v "Public\|Default\|All Users" | head -1)
         if [ -n "$WIN_USER" ]; then
-            detect_cookie "edge" "C:/Users/$WIN_USER/AppData/Local/Microsoft/Edge/User Data" "Windows Edge" || true
+            [ ${#COOKIE_ARGS[@]} -eq 0 ] && detect_cookie "edge" "C:/Users/$WIN_USER/AppData/Local/Microsoft/Edge/User Data" "Windows Edge" || true
         fi
         ;;
     firefox)
-        detect_cookie "firefox" "$HOME/snap/firefox/common/.mozilla/firefox" "WSL Firefox" || true
+        [ ${#COOKIE_ARGS[@]} -eq 0 ] && detect_cookie "firefox" "$HOME/snap/firefox/common/.mozilla/firefox" "WSL Firefox" || true
         ;;
 esac
 
