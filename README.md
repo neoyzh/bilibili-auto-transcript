@@ -54,6 +54,33 @@ bash scripts/bilibili_transcript.sh "https://www.bilibili.com/video/BVxxxxx/"
 2. 用 chromium-browser 登录 bilibili.com 获取 Cookie
 3. 支持任何 OpenAI 兼容 API（DeepSeek、OpenCode Go、OpenRouter 等）
 
+### Cookie 获取方式
+
+**方式一：浏览器登录（自动检测）**
+chromium-browser 登录 bilibili.com 后，脚本自动通过 `--cookies-from-browser` 获取。
+
+**方式二：Netscape 格式 Cookie 文件**
+用浏览器扩展（如 Get cookies.txt LOCALLY）导出 B站 Cookie 为 Netscape 格式，保存为项目根目录下的 `bilibili-cookies.txt`，脚本会自动检测并使用：
+
+```
+bilibili-auto-transcript/
+├── bilibili-cookies.txt   # ← Netscape Cookie 文件（不提交git）
+```
+
+导出工具：
+- Chrome: [Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc)
+- Firefox: [cookies.txt](https://addons.mozilla.org/en-US/firefox/addon/cookies-txt/)
+
+文件格式示例（Netscape）：
+```
+# Netscape HTTP Cookie File
+.bilibili.com	TRUE	/	TRUE	1796889118	DedeUserID	10153265
+.bilibili.com	TRUE	/	TRUE	1796889118	SESSDATA	xxxx
+.bilibili.com	TRUE	/	TRUE	1796889118	bili_jct	xxxx
+```
+
+> 注意：Cookie 文件已加入 `.gitignore`，不会误提交。
+
 ## 项目结构
 
 ```
